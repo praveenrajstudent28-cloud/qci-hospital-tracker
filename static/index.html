@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QCI / NABH Accreditation Dashboard</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+    <header class="top-bar">
+        <h1>QCI / NABH Hospital Accreditation Tracker</h1>
+        <p>Stakeholder View: <strong>QCI / NABH Operations Lead (Secretariat)</strong></p>
+    </header>
+
+    <main class="container">
+        <section class="kpi-grid">
+            <div class="kpi-card">
+                <h3>Active Pipeline</h3>
+                <p class="kpi-num" id="kpi-active">--</p>
+                <small>Tracks total live workload across Stages 1 to 6.</small>
+
+            </div>
+            <div class="kpi-card danger">
+                <h3>Blocked Applications</h3>
+                <p class="kpi-num" id="kpi-blocked">--</p>
+                <small>Flags stuck hospitals and splits NABH vs Hospital delays</small>
+
+            </div>
+            <div class="kpi-card warn">
+                <h3>SLA Breach Rate</h3>
+                <p class="kpi-num" id="kpi-sla">--</p>
+                <small>% of active files exceeding NABH Timeline day limits.</small>
+            </div>
+            <div class="kpi-card danger">
+                <h3>Near 90d NC Cutoff</h3>
+                <p class="kpi-num" id="kpi-nc">--</p>
+                <small>Stage 5 files at 75+ days risking mandatory lapse at 90d.</small>
+            </div>
+            <div class="kpi-card">
+                <h3>Avg Cycle Time</h3>
+                <p class="kpi-num" id="kpi-cycle">--</p>
+                <small>Measures overall speed from submission to decision.</small>
+            </div>
+        </section>
+
+ <section class="charts-grid">
+            <div class="panel">
+                <h2>Pipeline Volume by Stage</h2>
+                <canvas id="stageChart"></canvas>
+            </div>
+            <div class="panel">
+                <h2>Active Pipeline: Clear vs Blocked</h2>
+                <canvas id="blockerChart"></canvas>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="table-header">
+                <h2>Hospital Accreditation Pipeline</h2>
+                <select id="filter-select">
+                    <option value="ALL">Show: All Hospitals</option>
+                    <option value="BLOCKED">Blocked Only</option>
+                    <option value="NABH">Blocked on NABH</option>
+                    <option value="HOSPITAL">Blocked on Hospital</option>
+                    <option value="BREACH">SLA Breached Only</option>
+                </select>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Hospital & City</th>
+                        <th>Level & Beds</th>
+                        <th>Current Stage</th>
+                        <th>Stage Days / SLA</th>
+                        <th>Status & Blocker Reason</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="pipeline-tbody"></tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="/static/script.js"></script>
+    
+</body>
+</html>
