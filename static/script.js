@@ -17,6 +17,7 @@ loadKpis();
 async function loadHospitals() {
     const res = await fetch("/api/hospitals");
     allHospitals = await res.json();
+    document.getElementById("total-count").textContent=allHospitals.length;
     renderTable();
     renderCharts();
 }
@@ -54,6 +55,7 @@ function renderTable() {
         }
 
         return `<tr>
+            <td><strong>${h.id}</strong></td>
             <td><strong>${h.name}</strong><br><small>${h.city} (${h.city_tier})</small></td>
             <td><span class="badge blue">${h.level}</span><br><small>${h.beds} beds</small></td>
             <td><strong>${h.stage}</strong></td>
